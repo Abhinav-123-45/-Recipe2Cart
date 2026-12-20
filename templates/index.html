@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block title %}Discover recipes · Recipe-to-Cart{% endblock %}
+{% block content %}
+<section class="hero">
+  <div><p class="eyebrow">PLAN YOUR MEAL. SHOP IN ONE GO.</p><h1>Your favourite dishes,<br><em>one simple cart.</em></h1>
+  <p class="hero-copy">Choose a recipe, select the ingredients you need, and add them all to your grocery cart in one click.</p>
+  <a class="btn primary" href="#recipes">Explore recipes ↓</a></div>
+  <div class="hero-art"><div class="hero-emoji">🍛</div><div class="hero-note">From recipe<br>to ready cart ✨</div></div>
+</section>
+<div class="section-heading" id="recipes"><div><p class="eyebrow">WHAT ARE YOU COOKING?</p><h2>Explore dishes</h2></div><span class="muted">{{ recipes|length }} recipes</span></div>
+<div class="recipe-grid">
+{% for recipe in recipes %}
+<a class="recipe-card" href="{{ url_for('recipe_detail', recipe_id=recipe.id) }}">
+  <div class="recipe-photo" style="background-image:url('{{ recipe.image }}')"><span>{{ recipe.category }}</span></div>
+  <div class="recipe-info"><h3>{{ recipe.name }}</h3><p>{{ recipe.description }}</p><div class="card-bottom"><span>View ingredients</span><b>→</b></div></div>
+</a>{% endfor %}
+</div>
+{% endblock %}

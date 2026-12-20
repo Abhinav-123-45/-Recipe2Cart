@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}Your cart · Recipe-to-Cart{% endblock %}
+{% block content %}
+<p class="eyebrow">YOUR SHOPPING LIST</p><h1 class="page-title">Your cart</h1>
+{% if items %}
+<div class="cart-layout"><div class="cart-items">
+{% for item in items %}<div class="cart-row"><div class="product-symbol">🛒</div><div class="cart-product"><b>{{ item.name }}</b><small>₹{{ "%.2f"|format(item.price) }} / {{ item.unit }}</small></div>
+<form class="qty-form" action="{{ url_for('update_cart') }}" method="post"><input type="hidden" name="product_id" value="{{ item.id }}"><input aria-label="Quantity" type="number" name="quantity" min="0" max="99" value="{{ item.quantity }}"><button class="text-btn">Update</button></form>
+<strong>₹{{ "%.2f"|format(item.subtotal) }}</strong></div>{% endfor %}
+</div><aside class="summary"><h3>Order summary</h3><div class="summary-line"><span>Items</span><b>{{ items|length }}</b></div><div class="summary-line total"><span>Estimated total</span><b>₹{{ "%.2f"|format(total) }}</b></div><a class="btn primary full" href="{{ url_for('checkout') }}">Continue to checkout</a><form action="{{ url_for('clear_cart') }}" method="post"><button class="text-btn">Clear cart</button></form></aside></div>
+{% else %}<div class="empty"><div>🧺</div><h2>Your cart is empty</h2><p>Choose a dish and add its ingredients to get started.</p><a class="btn primary" href="{{ url_for('home') }}">Explore recipes</a></div>{% endif %}
+{% endblock %}
