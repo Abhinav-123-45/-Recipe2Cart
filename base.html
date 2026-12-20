@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Recipe-to-Cart{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="{{ url_for('home') }}"><span class="brand-icon">R</span> Recipe<span>2</span>Cart</a>
+  <nav><a href="{{ url_for('home') }}">Recipes</a><a href="{{ url_for('store') }}">Grocery Store</a><a class="cart-link" href="{{ url_for('cart') }}">Cart <b>{{ cart_count }}</b></a></nav>
+</header>
+<main class="container">
+  {% with messages = get_flashed_messages() %}{% if messages %}<div class="flash">{% for message in messages %}{{ message }}{% endfor %}</div>{% endif %}{% endwith %}
+  {% block content %}{% endblock %}
+</main>
+<footer>Recipe-to-Cart · Prototype grocery prices are sample values.</footer>
+</body></html>
